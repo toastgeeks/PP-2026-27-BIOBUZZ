@@ -4,6 +4,8 @@ import com.qualcomm.robotcore.hardware.*;
 
 public class Flicker {
 
+    // Not Currently in Use
+
     // Tells the code what the flicker is called in the hardware map
 
     private Servo flicker;

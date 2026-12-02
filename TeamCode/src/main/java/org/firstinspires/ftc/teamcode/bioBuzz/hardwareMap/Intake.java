@@ -11,7 +11,7 @@ public class Intake {
 
         intake = hwMap.get(DcMotor.class, "intake");
 
-        // Sets whether or not the intake runs with the encoder
+        // Sets whether the intake runs with the encoder
 
         intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 

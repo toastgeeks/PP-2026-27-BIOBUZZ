@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetTwo;
+package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Drivetrain;
 
-@Autonomous(name = "Park Only Auto")
+@Autonomous(name = "Park Only Auto", group = "Autonomous")
 public class ParkOnlyAuto extends LinearOpMode {
 
     private Drivetrain robot = new Drivetrain();
@@ -18,6 +18,11 @@ public class ParkOnlyAuto extends LinearOpMode {
         waitForStart();
 
         if (opModeIsActive()) {
+
+            // Drive forward at full power (y = 1, x = 0, r = 0)
+            robot.drive(1.0, 0.0, 0.0);
+
+            sleep(75); // run for  second
 
             // Strafe left at full power (y = 0, x = -1, r = 0)
             robot.drive(0.0, -1.0, 0.0);

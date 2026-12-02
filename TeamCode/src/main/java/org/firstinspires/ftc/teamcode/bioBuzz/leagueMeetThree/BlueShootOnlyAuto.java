@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetTwo;
+package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
 
 import com.pedropathing.api.Paths;
 
@@ -17,8 +17,10 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.*;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "Red Shoot Only", group = "Autonomous")
-public class RedShootOnlyAuto extends LinearOpMode {
+@Autonomous(name = "Blue Shoot Only", group = "Autonomous")
+public class BlueShootOnlyAuto extends LinearOpMode {
+
+    private final Drivetrain robot = new Drivetrain();
     private final Intake intake = new Intake();
     private final Shooter shooter = new Shooter();
     private final Transfer transfer = new Transfer();
@@ -26,7 +28,7 @@ public class RedShootOnlyAuto extends LinearOpMode {
 
     private Follower follower;
 
-    private final PoseFactory poseFactory = PoseFactory.degrees();
+    private final PoseFactory poseFactory = PoseFactory.degrees().mirrorX(70.75);
 
     private final Pose start = poseFactory.of(56.2307, 8.8459, -90);
     private final Pose park = poseFactory.of(10.7815, 106.75, 0);
