@@ -11,7 +11,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 
 @TeleOp(name = "LM2 Field Centric")
-public class LM2FieldCentric extends OpMode {
+public class LM3FieldCentric extends OpMode {
 
     private final Intake intake = new Intake();
     private final Shooter shooter = new Shooter();
@@ -20,7 +20,7 @@ public class LM2FieldCentric extends OpMode {
     private final FlowerIntake flowerIntake = new FlowerIntake();
 
     private boolean shooterOn = false;
-    private double shooterPower = 1150.0;
+    private double shooterPower = 1125.0;
 
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
@@ -28,6 +28,9 @@ public class LM2FieldCentric extends OpMode {
     private boolean lastAButton = false;
 
     private Follower follower;
+
+    // Heading (radians) the robot has when facing away from the driver
+    private static final double FORWARD_HEADING = Math.toRadians(90);
 
 
     @Override
@@ -42,22 +45,30 @@ public class LM2FieldCentric extends OpMode {
     }
 
     @Override
+    public void start() {
+        // Init the robot facing forward (away from the driver). This tells Pedro that's 90 degrees,
+        // the same "forward" the relocalise corner pose and the autos use.
+        follower.setHeading(FORWARD_HEADING);
+    }
+
+    @Override
     public void loop() {
 
-        // Drivetrain
+        // Drivetrain: send exactly one drive command per loop, or the motors fight each other
         DrivePowers powers = ManualDrive.fieldCentric(
                 -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x,
-                follower.pose().heading()
+                -gamepad1.left_stick_x,
+                -gamepad1.right_stick_x, // negated: Pedro turn is CCW positive, so stick right turns right
+                follower.pose().heading(),
+                -FORWARD_HEADING // stick forward = drive away from the driver (field 90 degrees)
         );
 
 
-        ManualDrive.driveOrHold(follower, powers);
+        follower.manual(powers);
 
         // relocalise button
         if (gamepad1.x) {
-            Pose cornerPose = new Pose(10.5, 10.5, Math.toRadians(90));
+            Pose cornerPose = new Pose(10.5, 10.5, FORWARD_HEADING); // robot facing forward in the corner
             // On the fly Pose creation, we don't recommend this for Autonomous. Only accepts radians for heading
             follower.setPose(cornerPose); // overrides our pose
         }
@@ -71,27 +82,15 @@ public class LM2FieldCentric extends OpMode {
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         // Math.toDegrees() is a built-in java method
 
-
-
-
-        ManualDrive.driveOrHold(
-                follower,
-                -gamepad1.left_stick_y,
-                gamepad1.left_stick_x,
-                gamepad1.right_stick_x
-        );
-
-        follower.update();
-
         // Intake
         intake.setPower(gamepad2.right_trigger - gamepad2.left_trigger);
 
 
         // Flower Intake
-        if (gamepad1.x) {
-            flowerIntake.setPosition(0.31); // Sets the flower intake to be 5 degrees when square is being pressed
-        } else if (gamepad1.y) {
-            flowerIntake.setPosition(0.65); // Sets the flower intake to be 45 degrees when triangle is being pressed
+        if (gamepad1.dpad_up) {
+            flowerIntake.setPosition(0.65); // Raises the flower intake (45 degrees) when gamepad1 dpad up is pressed
+        } else if (gamepad1.dpad_down) {
+            flowerIntake.setPosition(0.31); // Lowers the flower intake (5 degrees) when gamepad1 dpad down is pressed
         }
 
 

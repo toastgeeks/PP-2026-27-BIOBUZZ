@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Flicker;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.FlowerIntake;
 
 @TeleOp(name = "LM2 Robot Centric")
-public class LM2RobotCentric extends OpMode {
+public class LM3RobotCentric extends OpMode {
 
     private final Drivetrain robot = new Drivetrain();
     private final Intake intake = new Intake();
@@ -22,7 +22,7 @@ public class LM2RobotCentric extends OpMode {
     private final FlowerIntake flowerIntake = new FlowerIntake();
 
     private boolean shooterOn = false;
-    private double shooterPower = 1150.0;
+    private double shooterPower = 1125.0;
 
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
@@ -58,10 +58,10 @@ public class LM2RobotCentric extends OpMode {
 
 
         // Flower Intake
-        if (gamepad2.x) {
-            flowerIntake.setPosition(0.31); // Sets the flower intake to be 0.31 out of 1.00 when square is being pressed
-        } else if (gamepad2.y) {
-            flowerIntake.setPosition(0.65); // Sets the flower intake to be 0.65 out of 1.00 when triangle is being pressed
+        if (gamepad1.dpad_up) {
+            flowerIntake.setPosition(0.65); // Raises the flower intake (45 degrees) when gamepad1 dpad up is pressed
+        } else if (gamepad1.dpad_down) {
+            flowerIntake.setPosition(0.31); // Lowers the flower intake (5 degrees) when gamepad1 dpad down is pressed
         }
 
 
