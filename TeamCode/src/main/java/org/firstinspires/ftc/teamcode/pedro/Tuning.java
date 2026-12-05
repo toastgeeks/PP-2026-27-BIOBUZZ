@@ -16,4 +16,14 @@ public class Tuning {
     public static Procedure pinpointTuner() {
         return new PinpointTuner();
     }
+
+    // Pedro's built-in tests (Localization, Line, Curve, Driving, ...) using the robot's real Constants
+    @Tuner
+    public static Procedure tests() {
+        return new Tests(
+                h -> new Mecanum(h, Constants.drivetrainConfig),
+                h -> new PinpointLocalizer(h, Constants.localizerConfig),
+                () -> new Foresight(Constants.foresightConfig)
+        );
+    }
 }

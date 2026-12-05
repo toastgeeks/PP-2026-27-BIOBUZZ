@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
 
 import com.pedropathing.follower.Follower;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Drivetrain;
@@ -8,6 +9,9 @@ import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Intake;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Shooter;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Transfer;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.UnnormalizedAngleUnit;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Flicker;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.FlowerIntake;
 
@@ -22,7 +26,7 @@ public class LM3RobotCentric extends OpMode {
     private final FlowerIntake flowerIntake = new FlowerIntake();
 
     private boolean shooterOn = false;
-    private double shooterPower = 1125.0;
+    private double shooterPower = 1075.0;
 
     private boolean lastDpadUp = false;
     private boolean lastDpadDown = false;
@@ -30,6 +34,13 @@ public class LM3RobotCentric extends OpMode {
     private boolean lastAButton = false;
 
     private Follower follower;
+    private GoBildaPinpointDriver pinpoint;
+
+    // Odometry check: press gamepad1 Y to mark a reference spot, telemetry then shows the change since that mark
+    private double refX = 0.0;
+    private double refY = 0.0;
+    private double refHeading = 0.0;
+    private boolean lastYButton = false;
 
 
     @Override
@@ -42,6 +53,7 @@ public class LM3RobotCentric extends OpMode {
         flicker.init(hardwareMap);
         flowerIntake.init(hardwareMap);
         follower = Constants.create(hardwareMap);
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
     }
 
     @Override
@@ -52,6 +64,33 @@ public class LM3RobotCentric extends OpMode {
         double x = gamepad1.left_stick_x;  // strafe
         double r = gamepad1.right_stick_x; // rotation
         robot.drive(y, x, r);
+
+        // Odometry pods: read the Pinpoint directly (the Pedro follower isn't updated in this TeleOp)
+        pinpoint.update();
+        telemetry.addData("X Pod (forward) ticks", pinpoint.getEncoderX());
+        telemetry.addData("Y Pod (strafe) ticks", pinpoint.getEncoderY());
+        telemetry.addData("Pinpoint X (in)", pinpoint.getPosX(DistanceUnit.INCH));
+        telemetry.addData("Pinpoint Y (in)", pinpoint.getPosY(DistanceUnit.INCH));
+        telemetry.addData("Pinpoint Heading (deg)", pinpoint.getHeading(AngleUnit.DEGREES));
+        telemetry.addData("Pinpoint Status", pinpoint.getDeviceStatus());
+
+        // Odometry check: press gamepad1 Y to mark this spot, then spin/drive and watch the change.
+        // Spin test: X and Y change should stay within ~1", heading change should be a multiple of 360.
+        double pinX = pinpoint.getPosX(DistanceUnit.INCH);
+        double pinY = pinpoint.getPosY(DistanceUnit.INCH);
+        double pinHeading = pinpoint.getHeading(UnnormalizedAngleUnit.DEGREES); // keeps counting past 360
+        boolean yButton = gamepad1.y;
+        if (yButton && !lastYButton) {
+            refX = pinX;
+            refY = pinY;
+            refHeading = pinHeading;
+        }
+        lastYButton = yButton;
+        telemetry.addLine("--- Odometry check (gamepad1 Y = mark spot) ---");
+        telemetry.addData("X change since mark (in)", pinX - refX);
+        telemetry.addData("Y change since mark (in)", pinY - refY);
+        telemetry.addData("Heading change since mark (deg)", pinHeading - refHeading);
+        telemetry.addData("Full turns since mark", (pinHeading - refHeading) / 360.0);
 
         // Intake
         intake.setPower(gamepad2.right_trigger - gamepad2.left_trigger);

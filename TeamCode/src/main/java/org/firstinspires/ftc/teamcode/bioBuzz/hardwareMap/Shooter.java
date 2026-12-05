@@ -26,8 +26,8 @@ public class Shooter {
 
         // Sets what direction the shooters motors move
 
-        shooter_r.setDirection(DcMotorSimple.Direction.FORWARD);
-        shooter_l.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter_r.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooter_l.setDirection(DcMotorSimple.Direction.FORWARD);
 
     }
 
