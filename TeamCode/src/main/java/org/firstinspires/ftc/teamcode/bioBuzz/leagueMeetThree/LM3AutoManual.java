@@ -29,8 +29,8 @@ public class LM3AutoManual extends LinearOpMode {
         shooter.setVelocity(0);
         transfer.setPower(0);
         intake.setPower(0);
-        robot.setWheelPowers(1, 1, 1, 1);
-        sleep(150);
+        robot.setWheelPowers(-1, -1, -1, -1);
+        sleep(50);
         robot.setWheelPowers(0, 0,0, 0);
     }
 }
