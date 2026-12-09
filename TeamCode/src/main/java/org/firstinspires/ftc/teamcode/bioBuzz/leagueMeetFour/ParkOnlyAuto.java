@@ -1,10 +1,10 @@
-package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
+package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetFour;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Drivetrain;
 
-@Autonomous(name = "Park Only Auto", group = "Autonomous")
+@Autonomous(name = "Park Only", group = "Autonomous")
 public class ParkOnlyAuto extends LinearOpMode {
 
     private Drivetrain robot = new Drivetrain();

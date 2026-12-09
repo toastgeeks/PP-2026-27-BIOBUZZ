@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
+package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetFour;
 
 import com.pedropathing.api.Paths;
 
@@ -24,7 +24,7 @@ import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Transfer;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.Shooter;
 
 //@Autonomous(name = "Shoot and Park", group = "Autonomous")
-public class LM3AutoPedro extends LinearOpMode {
+public class LM4AutoPedro extends LinearOpMode {
 
     private final Intake intake =  new Intake();
     private final Transfer transfer = new Transfer();

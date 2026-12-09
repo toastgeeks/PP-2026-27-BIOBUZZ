@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetThree;
+package org.firstinspires.ftc.teamcode.bioBuzz.leagueMeetFour;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.bioBuzz.hardwareMap.*;
 
 @Autonomous (name = "Shoot and Get Off Wall")
-public class LM3AutoManual extends LinearOpMode {
+public class LM4AutoManual extends LinearOpMode {
     private final Intake intake = new Intake();
     private final Shooter shooter = new Shooter();
     private final Transfer transfer = new Transfer();
