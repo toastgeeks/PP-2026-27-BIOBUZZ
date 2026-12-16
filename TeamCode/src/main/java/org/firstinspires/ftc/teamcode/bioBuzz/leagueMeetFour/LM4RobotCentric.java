@@ -100,9 +100,9 @@ public class LM4RobotCentric extends OpMode {
 
         // Transfer
         if (gamepad2.right_bumper) {
-            transfer.setPower(1.0);
+            transfer.setPower(0.75);
         } else if (gamepad2.left_bumper) {
-            transfer.setPower(-1.0);
+            transfer.setPower(-0.75);
         } else {
             transfer.setPower(0.0);
         }

@@ -1,10 +1,10 @@
 [
     {
-        "merged": "org.firstinspires.ftc.teamcode.TeamCode-debug-17:/xml_teamwebcamcalibrations.xml.flat",
-        "source": "org.firstinspires.ftc.teamcode.TeamCode-main-19:/xml/teamwebcamcalibrations.xml"
+        "merged": "org.firstinspires.ftc.teamcode.TeamCode-debug-33:/xml_teamwebcamcalibrations.xml.flat",
+        "source": "org.firstinspires.ftc.teamcode.TeamCode-main-35:/xml/teamwebcamcalibrations.xml"
     },
     {
-        "merged": "org.firstinspires.ftc.teamcode.TeamCode-debug-17:/raw_readme.md.flat",
-        "source": "org.firstinspires.ftc.teamcode.TeamCode-main-19:/raw/readme.md"
+        "merged": "org.firstinspires.ftc.teamcode.TeamCode-debug-33:/raw_readme.md.flat",
+        "source": "org.firstinspires.ftc.teamcode.TeamCode-main-35:/raw/readme.md"
     }
 ]

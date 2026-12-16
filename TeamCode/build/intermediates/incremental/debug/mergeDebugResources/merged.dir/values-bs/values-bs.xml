@@ -21,12 +21,19 @@
     <string msgid="7208076849092622260" name="abc_search_hint">"Pretražite..."</string>
     <string msgid="3741173234950517107" name="abc_searchview_description_clear">"Obriši upit"</string>
     <string msgid="693312494995508443" name="abc_searchview_description_query">"Pretraži upit"</string>
-    <string msgid="3417662926640357176" name="abc_searchview_description_search">"Pretraži"</string>
+    <string msgid="3417662926640357176" name="abc_searchview_description_search">"Pretraživanje"</string>
     <string msgid="1486535517437947103" name="abc_searchview_description_submit">"Pošalji upit"</string>
     <string msgid="2293578557972875415" name="abc_searchview_description_voice">"Glasovno pretraživanje"</string>
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Dijeli sa"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Dijeli putem aplikacije <ns1:g id="APPLICATION_NAME">%s</ns1:g>"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Suzi"</string>
+    <string msgid="881409763997275156" name="call_notification_answer_action">"Odgovori"</string>
+    <string msgid="8793775615905189152" name="call_notification_answer_video_action">"Video"</string>
+    <string msgid="3229508546291798546" name="call_notification_decline_action">"Odbaci"</string>
+    <string msgid="2659457946726154263" name="call_notification_hang_up_action">"Prekini vezu"</string>
+    <string msgid="6107532579223922871" name="call_notification_incoming_text">"Dolazni poziv"</string>
+    <string msgid="8623827134497363134" name="call_notification_ongoing_text">"Poziv u toku"</string>
+    <string msgid="59049573811482460" name="call_notification_screening_text">"Filtriranje dolaznog poziva"</string>
     <string msgid="6264217191555673260" name="search_menu_title">"Pretražite"</string>
     <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
 </resources>
